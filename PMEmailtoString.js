@@ -19,9 +19,10 @@
  * @param {
  *  pmType: string,
  *  pmState: string,
- *  deviceID?: string,
+ *  deviceID?: string|number,
+ *  vehicleName?: string|number,
  *  vin: string,
- *  buttonName: string,
+ *  buttonName: string|number,
  *  days?: string|number
  * }
  * @returns {string} Returns the email string result.
@@ -216,7 +217,7 @@ function pmEmailToString({
                                                                     ${deviceID
                                                                         ? `Your Device ID: <u>${deviceID}</u> with corresponding<br>`
                                                                         : vehicleName
-                                                                            ? `Your Vehicle Name: <u>${deviceID}</u> with corresponding<br>`
+                                                                            ? `Your Vehicle Name: <u>${vehicleName}</u> with corresponding<br>`
                                                                             : ""}
                                                                     vin: <u>${vin}</u> ${isOrHas} ${pmState}.
                                                                 </p>
