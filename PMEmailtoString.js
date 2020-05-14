@@ -3,46 +3,73 @@
  *
  * @author Luis Quintero
  * @collaborator Lue Hang <www.luehangs.site>
- * 
- * - PMType, Example: TOIL, TRA, TBR or Deficiency Report
- * - PMState, Example: Coming Due and Past Due or Submitted and Completed
- * - PMType and PMState will populate the web page title (when seen in a browser),
+ *
+ * - pmType, Example: TOIL, TRA, TBR or Deficiency Report
+ * - pmState, Example: Coming Due and Past Due or Submitted and Completed
+ * - pmType and pmState will populate the web page title (when seen in a browser),
  *   the preheader text (shown next to email subject), the small left header message
  *   and the main email title
  * - days, represents the coming due or the past due days. If days is undefined, is
  *   considered as completed deficiency report, if is 0 is considered a Task which is Past Due
  */
 
-let pmType = "TOIL", pmstate = "Coming Due", devID = "4862035144", vin = "1HSDJSNR6FH715495", days = 5, btnName = "PM Tool";
-// console.log(pmEmailtoString(pmType, pmstate, devID, vin, btnName, days));
-// console.log(pmEmailtoString("TRA", "Coming Due", devID, vin, btnName, 0));
-// console.log(pmEmailtoString("TOIL", "Coming Due", devID, vin, btnName, 1));
-// console.log(pmEmailtoString("TRB", "Past Due", devID, vin, btnName, 88));
-// console.log(pmEmailtoString("TOIL", "Completed", devID, vin, btnName));
-
-function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
+/**
+ * Function to create PM Email.
+ *
+ * @param {
+ *  pmType: string,
+ *  pmState: string,
+ *  deviceID?: string,
+ *  vin: string,
+ *  buttonName: string,
+ *  days?: string|number
+ * }
+ * @returns {string} Returns the email string result.
+ * @example
+ *
+ * let pmType = "TOIL", pmState = "Coming Due", deviceID = "4862035144",
+ * vin = "1HSDJSNR6FH715495", days = 5, btnName = "PM Tool";
+ *
+ * console.log(pmEmailtoString({ pmType, pmState, deviceID, vin, btnName, days }));
+ *
+ * console.log(pmEmailtoString({ pmType: "TRA", pmState: "Coming Due", deviceID, vin, btnName, days: 0 }));
+ *
+ * console.log(pmEmailtoString({ pmType: "TOIL", pmState: "Coming Due", deviceID, vin, btnName, days: 1 }));
+ *
+ * console.log(pmEmailtoString({ pmType: "TRB", pmState: "Past Due", deviceID, vin, btnName, days: 88 }));
+ *
+ * console.log(pmEmailtoString({ pmType: "TOIL", pmState: "Completed", deviceID, vin, btnName }));
+ */
+function pmEmailToString({
+    pmType,
+    pmState,
+    deviceID,
+    vin,
+    buttonName,
+    days
+}){
     let isOrHas, emailMessage, emailMessageEdit;
-    if (PMType.includes("Report") || PMType.includes("report") || days === undefined) { //Deficiency Report
+    if (pmType.includes("Report") || pmType.includes("report") || days === undefined) { //Deficiency Report
         isOrHas = "has a report";
         if (days === undefined) {
-            PMType = "Deficiency Report";
+            pmType = "Deficiency Report";
         }
-        if (PMState.includes("Submitted") || PMState.includes("submitted")) { //Submitted
+        if (pmState.includes("Submitted") || pmState.includes("submitted")) { //Submitted
             emailMessageEdit = "We want to inform you that a Deficiency Report was submitted by a company\'s stakeholder. If you would like to know more details about it, please press the button below to sign in:";
         } else { //completed
             emailMessageEdit = "We want to inform you that a Deficiency Report was completed by a company\'s technician. If you would like to know more details about it, please press the button below to sign in:";
         }
     } else { //PM Task
         isOrHas = "is";
-        PMType = `${PMType} Task`;
-        if (PMState.includes("Past") || PMState.includes("past")) { //Past Due
+        pmType = `${pmType} Task`;
+        if (pmState.includes("Past") || pmState.includes("past")) { //Past Due
             emailMessage = "We want to inform you the outlined task is now <em>4 days</em> PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:";        
         } else { //Coming Due
             emailMessage = "We want to inform you that although the date is coming, you still have <em>4 days</em> to take care of the outlined task. If you would like to do it now, please press the button below to sign in and take action on the matter:";
         }
         switch (days) {
             case 0:
-                PMState = "Past Due";
+                pmState = "Past Due";
                 emailMessageEdit = "We want to inform you the outlined task is now PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:";
                 break;
             case 1:
@@ -69,7 +96,7 @@ function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
             <meta name=x-apple-disable-message-reformatting>
             <meta http-equiv=X-UA-Compatible content="IE=edge">
             <meta content="telephone=no" name=format-detection>
-            <title>${PMType} ${PMState}</title>
+            <title>${pmType} ${pmState}</title>
             <!--[if (mso 16)]>
                 <style type="text/css">
                 a {text-decoration: none;}
@@ -79,7 +106,7 @@ function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
             ${style}
         </head>
         <body style="width:100%;font-family:arial,"helvetica neue",helvetica,sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0">
-        <span class=esd-hidden-preheader style=display:none!important;font-size:0;line-height:0;color:#fff;visibility:hidden;opacity:0;height:0;width:0;mso-hide:all>${PMType} ${PMState}</span>
+        <span class=esd-hidden-preheader style=display:none!important;font-size:0;line-height:0;color:#fff;visibility:hidden;opacity:0;height:0;width:0;mso-hide:all>${pmType} ${pmState}</span>
         <div class=es-wrapper-color style=background-color:#f6f6f6>
             <!--[if gte mso 9]>
                 <v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t">
@@ -105,7 +132,7 @@ function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
                                                                         <tr style=border-collapse:collapse>
                                                                             <td class="esd-block-text es-m-txt-c" align=left bgcolor=transparent style=padding:0;Margin:0>
                                                                                 <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;color:#ccc;font-size:13px">
-                                                                                    ${PMType} ${PMState}
+                                                                                    ${pmType} ${pmState}
                                                                                 </p>
                                                                             </td>
                                                                         </tr>
@@ -154,7 +181,7 @@ function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
                                                         <tr style=border-collapse:collapse>
                                                             <td class="esd-block-text es-p35t es-p5b es-p30r es-p30l es-m-txt-c" align=center style=padding:0;Margin:0;padding-bottom:5px;padding-left:30px;padding-right:30px;padding-top:35px>
                                                                 <h1 style="Margin:0;line-height:120%;mso-line-height-rule:exactly;font-style:normal;font-weight:400;color:#333;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;font-size:46px">
-                                                                    ${PMType} ${PMState}
+                                                                    ${pmType} ${pmState}
                                                                 </h1>
                                                             </td>
                                                         </tr>
@@ -186,7 +213,12 @@ function pmEmailtoString(PMType, PMState, deviceID, VIN, buttonName, days){
                                                         <tr style=border-collapse:collapse>
                                                             <td class="esd-block-text es-p20t es-p15b es-p30r es-p30l es-m-txt-l" bgcolor=#ffffff align=left style=padding:0;Margin:0;padding-bottom:15px;padding-top:20px;padding-left:30px;padding-right:30px>
                                                                 <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;color:#333;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;font-size:18px">
-                                                                    Your Device ID: <u>${deviceID}</u> with corresponding<br>VIN: <u>${VIN}</u> ${isOrHas} ${PMState}.
+                                                                    ${deviceID
+                                                                        ? `Your Device ID: <u>${deviceID}</u> with corresponding<br>`
+                                                                        : vehicleName
+                                                                            ? `Your Vehicle Name: <u>${deviceID}</u> with corresponding<br>`
+                                                                            : ""}
+                                                                    vin: <u>${vin}</u> ${isOrHas} ${pmState}.
                                                                 </p>
                                                             </td>
                                                         </tr>
@@ -657,4 +689,4 @@ function formatLiteral(literals, ...substitutions) {
 	return result;
 }
 
-module.exports = pmEmailtoString;
+module.exports = pmEmailToString;
