@@ -518,6 +518,25 @@ function emailHTMLtoString(PMType, PMState, deviceID, VIN, buttonName, days){
                                                         </table>
                                                     </td>
                                                 </tr>
+                                                <tr style="border-collapse: collapse;">
+                                                    <td class="esd-structure es-p20r" align="left" style="padding: 0; Margin: 0; padding-right: 20px;">
+                                                        <table cellpadding="0" cellspacing="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; border-spacing: 0px;">
+                                                            <tbody>
+                                                                <tr style="border-collapse: collapse;">
+                                                                    <td width="580" class="esd-container-frame" align="center" valign="top" style="padding: 0; Margin: 0;">
+                                                                        <table cellpadding="0" cellspacing="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; border-spacing: 0px;">
+                                                                            <tbody>
+                                                                                <tr style="border-collapse: collapse;">
+                                                                                    <td align="center" class="esd-block-image es-p15b es-p30l" style="padding: 0; Margin: 0; padding-bottom: 15px; padding-left: 30px; font-size: 0px;"><a target="_blank" style="-webkit-text-size-adjust: none; -ms-text-size-adjust: none; mso-line-height-rule: exactly; font-family: arial, 'helvetica neue', helvetica, sans-serif; font-size: 14px; text-decoration: underline; color: #1376c8;"><img class="adapt-img" src="https://fduqea.stripocdn.email/content/guids/CABINET_d9c6c0b375729e87f95f77d378e43a21/images/21141589579962322.png" alt="Cyntrx Logo" style="border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; display: block;" title="Cyntrx Logo" width="106"></a></td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
                                             </tbody>
                                         </table>
                                     </td>
