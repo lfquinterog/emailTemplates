@@ -1,45 +1,86 @@
-/*
-PMType, Example: TOIL, TRA, TBR or Deficiency Report 
-PMState, Example: Coming Due and Past Due or Submitted and Completed
-PMType and PMState will populate the web page title (when seen in a browser),the preheader text (shown next to email subject), the small left header message and the main email title
-days, represents the coming due or the past due days. If days is undefined, is considered as completed deficiency report, if is 0 is considered a Task which is Past Due
-*/
+/**
+ * Copyright (c)
+ *
+ * @author Luis Quintero
+ * @collaborator Lue Hang <www.luehangs.site>
+ *
+ * - pmType, Example: TOIL, TRA, TBR or Deficiency Report
+ * - pmState, Example: Coming Due and Past Due or Submitted and Completed
+ * - pmType and pmState will populate the web page title (when seen in a browser),
+ *   the preheader text (shown next to email subject), the small left header message
+ *   and the main email title
+ * - days, represents the coming due or the past due days. If days is undefined, is
+ *   considered as completed deficiency report, if is 0 is considered a Task which is Past Due
+ */
 
-let pmType = 'TOIL', pmstate = 'Coming Due', devID = '4862035144', vin = '1HSDJSNR6FH715495', days = 5, btnName = 'PM Tool';
-//console.log(emailHTMLtoString(pmType, pmstate, devID, vin, btnName, days));
-//console.log(emailHTMLtoString('TRA', 'Coming Due', devID, vin, btnName, 0));
-//console.log(emailHTMLtoString('TOIL', 'Coming Due', devID, vin, btnName, 1));
-console.log(emailHTMLtoString('TRB', 'Past Due', devID, vin, btnName, 88));
-//console.log(emailHTMLtoString('TOIL', 'Completed', devID, vin, btnName));
-
-function emailHTMLtoString(PMType, PMState, deviceID, VIN, buttonName, days){
+/**
+ * Function to create PM Email.
+ *
+ * @param {{
+ *  pmType: string,
+ *  pmState: string,
+ *  deviceID?: string|number,
+ *  vehicleName?: string|number,
+ *  vin: string,
+ *  buttonName: string|number,
+ *  buttonHref: string,
+ *  days?: string|number
+ * }}
+ * @returns {string} Returns the email string result.
+ * @example
+ *
+ * let pmType = "TOIL", pmState = "Coming Due", deviceID = "4862035144",
+ * vin = "1HSDJSNR6FH715495", days = 5, btnName = "PM Tool";
+ *
+ * console.log(pmEmailToString({ pmType, pmState, deviceID, vin, btnName, days }));
+ *
+ * console.log(pmEmailToString({ pmType: "TRA", pmState: "Coming Due", deviceID, vin, btnName, days: 0 }));
+ *
+ * console.log(pmEmailToString({ pmType: "TOIL", pmState: "Coming Due", deviceID, vin, btnName, days: 1 }));
+ *
+ * console.log(pmEmailToString({ pmType: "TRB", pmState: "Past Due", deviceID, vin, btnName, days: 88 }));
+ *
+ * console.log(pmEmailToString({ pmType: "TOIL", pmState: "Completed", deviceID, vin, btnName }));
+ */
+function pmEmailToString({
+    pmType,
+    pmState,
+    deviceID,
+    vehicleName,
+    vin,
+    buttonName,
+    buttonHref = "#",
+    days
+}){
     let isOrHas, emailMessage, emailMessageEdit;
-    if(PMType.includes('Report') || PMType.includes('report') || days === undefined){ //Deficiency Report
-        isOrHas = 'has a report';
-        if(days === undefined)
-            PMType = 'Deficiency Report';
-        if(PMState.includes('Submitted') || PMState.includes('submitted')) //Submitted
-            emailMessageEdit ='We want to inform you that a Deficiency Report was submitted by a company\'s stakeholder. If you would like to know more details about it, please press the button below to sign in:';
-        else //completed
-            emailMessageEdit ='We want to inform you that a Deficiency Report was completed by a company\'s technician. If you would like to know more details about it, please press the button below to sign in:';
-    }
-    else{ //PM Task
-        isOrHas = 'is';
-        PMType = `${PMType} Task`;
-        if(PMState.includes('Past') || PMState.includes('past')) //Past Due
-            emailMessage = 'We want to inform you the outlined task is now <em>4 days</em> PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:';        
-        else //Coming Due
-            emailMessage = 'We want to inform you that although the date is coming, you still have <em>4 days</em> to take care of the outlined task. If you would like to do it now, please press the button below to sign in and take action on the matter:';
-        switch(days){
+    if (pmType.includes("Report") || pmType.includes("report") || days === undefined) { //Deficiency Report
+        isOrHas = "has a report";
+        if (days === undefined) {
+            pmType = "Deficiency Report";
+        }
+        if (pmState.includes("Submitted") || pmState.includes("submitted")) { //Submitted
+            emailMessageEdit = "We want to inform you that a Deficiency Report was submitted by a company\'s stakeholder. If you would like to know more details about it, please press the button below to sign in:";
+        } else { //completed
+            emailMessageEdit = "We want to inform you that a Deficiency Report was completed by a company\'s technician. If you would like to know more details about it, please press the button below to sign in:";
+        }
+    } else { //PM Task
+        isOrHas = "is";
+        pmType = `${pmType} Task`;
+        if (pmState.includes("Past") || pmState.includes("past")) { //Past Due
+            emailMessage = "We want to inform you the outlined task is now <em>4 days</em> PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:";        
+        } else { //Coming Due
+            emailMessage = "We want to inform you that although the date is coming, you still have <em>4 days</em> to take care of the outlined task. If you would like to do it now, please press the button below to sign in and take action on the matter:";
+        }
+        switch (days) {
             case 0:
-                PMState = 'Past Due';
-                emailMessageEdit = 'We want to inform you the outlined task is now PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:';
+                pmState = "Past Due";
+                emailMessageEdit = "We want to inform you the outlined task is now PAST DUE. This requires your IMMEDIATE attention, please press the button below to sign in and take action on the matter:";
                 break;
             case 1:
-                emailMessageEdit = emailMessage.replace('4 days', `${days} day`);
+                emailMessageEdit = emailMessage.replace("4 days", `${days} day`);
                 break;
             default:
-                emailMessageEdit = emailMessage.replace('4 days', `${days} days`);
+                emailMessageEdit = emailMessage.replace("4 days", `${days} days`);
         }
     }
     let topRightHeaderLink = 'View in browser';
@@ -554,8 +595,287 @@ function emailHTMLtoString(PMType, PMState, deviceID, VIN, buttonName, days){
 	return htmlString;
 }
 
+var style = `<style>
+    @media only screen and (max-width:600px){
+        a,ol li,p,ul li{
+            font-size:16px!important;
+            line-height:120%!important;
+        }
+        h1{
+            font-size:30px!important;
+            text-align:center;
+            line-height:120%!important;
+        }
+        h2{
+            font-size:26px!important;
+            text-align:center;
+            line-height:120% !important;
+        }
+        h3{
+            font-size:20px!important;
+            text-align:center;
+            line-height:120%!important;
+        }
+        h1 a{
+            font-size:30px!important;
+        }
+        h2 a{
+            font-size:26px!important;
+        }
+        h3 a{font-size:20px!important;
+        }
+        .es-menu td a{
+            font-size:16px!important;
+        }
+        .es-header-body a, .es-header-body ol li,.es-header-body p,.es-header-body ul li{
+            font-size:16px!important;
+        }
+        .es-footer-body a,.es-footer-body ol li,.es-footer-body p,.es-footer-body ul li{
+            font-size:16px!important;
+        }
+        .es-infoblock a,.es-infoblock ol li,.es-infoblock p,.es-infoblock ul li{
+            font-size:12px!important;
+        }
+        *[class=gmail-fix]{
+            display:none!important;
+        }
+        .es-m-txt-c,.es-m-txt-c h1,.es-m-txt-c h2,.es-m-txt-c h3{
+            text-align:center!important;
+        }
+        .es-m-txt-r,.es-m-txt-r h1,.es-m-txt-r h2,.es-m-txt-r h3{
+            text-align:right!important;
+        }
+        .es-m-txt-l,.es-m-txt-l h1,.es-m-txt-l h2,.es-m-txt-l h3{
+            text-align:left!important;
+        }
+        .es-m-txt-c img,.es-m-txt-l img,.es-m-txt-r img{
+            display:inline!important;
+        }
+        .es-button-border{
+            display:block!important;
+        }
+        a.es-button{
+            font-size:20px!important;
+            display:block!important;
+            border-width:10px 0 10px 0!important;
+        }
+        .es-btn-fw{
+            border-width:10px 0!important;
+            text-align:center!important;
+        }
+        .es-adaptive table,.es-btn-fw,.es-btn-fw-brdr,.es-left,.es-right{
+            width:100%!important;
+        }
+        .es-content,.es-content table,.es-footer,.es-footer table,.es-header,.es-header table{
+            width:100%!important;
+            max-width:600px!important;
+        }
+        .es-adapt-td{
+            display:block!important;
+            width:100%!important;
+        }
+        .adapt-img{
+            width:100%!important;
+            height:auto!important;
+        }
+        .es-m-p0{
+            padding:0!important;
+        }
+        .es-m-p0r{
+            padding-right:0!important;
+        }
+        .es-m-p0l{
+            padding-left:0!important;
+        }
+        .es-m-p0t{
+            padding-top:0!important;
+        }
+        .es-m-p0b{
+            padding-bottom:0!important;
+        }
+        .es-m-p20b{
+            padding-bottom:20px!important;
+        }
+        .es-hidden,.es-mobile-hidden{
+            display:none!important;
+        }
+        .es-desk-hidden{
+            display:table-row!important;
+            width:auto!important;
+            overflow:visible!important;
+            float:none!important;
+            max-height:inherit!important;
+            line-height:inherit!important;
+        }
+        .es-desk-menu-hidden{
+            display:table-cell!important;
+        }
+        .esd-block-html table,table.es-table-not-adapt{
+            width:auto!important;
+        }
+        table.es-social{
+            display:inline-block!important;
+        }
+        table.es-social td{
+            display:inline-block!important;
+        }
+    }
+</style>`;
+
+function header(children) {
+    return `<table cellpadding=0 cellspacing=0 class="es-header esd-header-popover" align=center style="mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;background-color:transparent;background-repeat:repeat;background-position:center top;table-layout:fixed" width=100% bgcolor=transparent>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center esd-custom-block-id=113762 style=padding:0;Margin:0>
+                    ${children}
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function headerBody(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-content align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center style=padding:0;Margin:0>
+                    <table bgcolor=#ffffff class=es-content-body align=center cellpadding=0 cellspacing=0 width=600 style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:#fff>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="es-p20t es-p20r es-p20l esd-structure" align=left style=padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function mainBody(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-content align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center bgcolor=#9fc963 style=padding:0;Margin:0;background-color:#9fc963>
+                    <table bgcolor=#ffffff class=es-content-body align=center cellpadding=0 cellspacing=0 width=600 style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:#fff>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="es-p20t es-p20r es-p20l esd-structure" align=left style=padding:0;Margin:0;padding-top:20px;padding-left:20px;padding-right:20px>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function actionBody(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-content align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center style=padding:0;Margin:0>
+                    <table bgcolor=#ffffff class=es-content-body align=center cellpadding=0 cellspacing=0 width=600 style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:#fff>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="esd-structure es-p5b es-p30r es-p30l" align=left esd-custom-block-id=113765 style=padding:0;Margin:0;padding-bottom:5px;padding-left:30px;padding-right:30px>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function footerBody(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-content align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center esd-custom-block-id=113769 style=padding:0;Margin:0>
+                    <table class=es-content-body style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:transparent width=600 cellspacing=0 cellpadding=0 align=center bgcolor=transparent>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class=esd-structure align=left style=padding:0;Margin:0>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function footer(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-footer align=center style="mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;background-color:transparent;background-repeat:repeat;background-position:center top;table-layout:fixed" width=100% bgcolor=transparent>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center esd-custom-block-id=113770 style=padding:0;Margin:0>
+                    <table class=es-footer-body width=600 cellspacing=0 cellpadding=0 align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:transparent bgcolor=transparent>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="esd-structure es-p10b es-p30r es-p30l" align=left style=padding:0;Margin:0;padding-bottom:10px;padding-left:30px;padding-right:30px>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function footerTwo(children) {
+    return `<table cellpadding=0 cellspacing=0 class=es-content align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center style=padding:0;Margin:0>
+                    <table bgcolor=transparent class=es-content-body align=center cellpadding=0 cellspacing=0 width=600 style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:transparent>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="esd-structure es-p10t es-p20r es-p20l" align=left bgcolor=transparent style=padding:0;Margin:0;padding-top:10px;padding-left:20px;padding-right:20px;background-color:transparent>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
+function footerThree(children) {
+    return `<table class="esd-footer-popover es-content" cellspacing=0 cellpadding=0 align=center style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;width:100%;table-layout:fixed width=100%>
+        <tbody>
+            <tr style=border-collapse:collapse>
+                <td class=esd-stripe align=center style=padding:0;Margin:0>
+                    <table class=es-content-body style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0;background-color:transparent width=600 cellspacing=0 cellpadding=0 align=center bgcolor=transparent>
+                        <tbody>
+                            <tr style=border-collapse:collapse>
+                                <td class="esd-structure es-p30b es-p20r es-p20l" align=left style=padding:0;Margin:0;padding-left:20px;padding-right:20px;padding-bottom:30px>
+                                    ${children}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>`;
+}
+
 function formatLiteral(literals, ...substitutions) {
-	let result = '';
+	let result = "";
 	for (let i = 0; i < substitutions.length; i++) {
 		result += literals[i];
 		result += substitutions[i];
@@ -564,3 +884,5 @@ function formatLiteral(literals, ...substitutions) {
 	result += literals[literals.length - 1];
 	return result;
 }
+
+module.exports = pmEmailToString;
