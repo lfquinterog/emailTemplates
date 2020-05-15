@@ -16,37 +16,40 @@
 /**
  * Function to create PM Email.
  *
- * @param {
+ * @param {{
  *  pmType: string,
  *  pmState: string,
  *  deviceID?: string|number,
  *  vehicleName?: string|number,
  *  vin: string,
  *  buttonName: string|number,
+ *  buttonHref: string,
  *  days?: string|number
- * }
+ * }}
  * @returns {string} Returns the email string result.
  * @example
  *
  * let pmType = "TOIL", pmState = "Coming Due", deviceID = "4862035144",
  * vin = "1HSDJSNR6FH715495", days = 5, btnName = "PM Tool";
  *
- * console.log(pmEmailtoString({ pmType, pmState, deviceID, vin, btnName, days }));
+ * console.log(pmEmailToString({ pmType, pmState, deviceID, vin, btnName, days }));
  *
- * console.log(pmEmailtoString({ pmType: "TRA", pmState: "Coming Due", deviceID, vin, btnName, days: 0 }));
+ * console.log(pmEmailToString({ pmType: "TRA", pmState: "Coming Due", deviceID, vin, btnName, days: 0 }));
  *
- * console.log(pmEmailtoString({ pmType: "TOIL", pmState: "Coming Due", deviceID, vin, btnName, days: 1 }));
+ * console.log(pmEmailToString({ pmType: "TOIL", pmState: "Coming Due", deviceID, vin, btnName, days: 1 }));
  *
- * console.log(pmEmailtoString({ pmType: "TRB", pmState: "Past Due", deviceID, vin, btnName, days: 88 }));
+ * console.log(pmEmailToString({ pmType: "TRB", pmState: "Past Due", deviceID, vin, btnName, days: 88 }));
  *
- * console.log(pmEmailtoString({ pmType: "TOIL", pmState: "Completed", deviceID, vin, btnName }));
+ * console.log(pmEmailToString({ pmType: "TOIL", pmState: "Completed", deviceID, vin, btnName }));
  */
 function pmEmailToString({
     pmType,
     pmState,
     deviceID,
+    vehicleName,
     vin,
     buttonName,
+    buttonHref = "#",
     days
 }){
     let isOrHas, emailMessage, emailMessageEdit;
@@ -215,9 +218,9 @@ function pmEmailToString({
                                                             <td class="esd-block-text es-p20t es-p15b es-p30r es-p30l es-m-txt-l" bgcolor=#ffffff align=left style=padding:0;Margin:0;padding-bottom:15px;padding-top:20px;padding-left:30px;padding-right:30px>
                                                                 <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;color:#333;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;font-size:18px">
                                                                     ${deviceID
-                                                                        ? `Your Device ID: <u>${deviceID}</u> with corresponding<br>`
+                                                                        ? `Device ID: <u>${deviceID}</u> with corresponding<br>`
                                                                         : vehicleName
-                                                                            ? `Your Vehicle Name: <u>${vehicleName}</u> with corresponding<br>`
+                                                                            ? `Vehicle Name: <u>${vehicleName}</u> with corresponding<br>`
                                                                             : ""}
                                                                     vin: <u>${vin}</u> ${isOrHas} ${pmState}.
                                                                 </p>
@@ -247,7 +250,7 @@ function pmEmailToString({
                                                         <tr style=border-collapse:collapse>
                                                             <td class="esd-block-button es-p40t es-p40b es-p10r es-p10l es-m-txt-c" align=center style=padding:0;Margin:0;padding-left:10px;padding-right:10px;padding-top:40px;padding-bottom:40px>
                                                                 <span class=es-button-border style="border-style:solid solid solid solid;border-width:0 0 2px 0;display:inline-block;border-radius:30px;width:auto;border-color:#9fc963;background:#9fc963">
-                                                                    <a href=https://www.cyntrx.com class=es-button target=_blank style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;border-style:solid;display:inline-block;border-radius:30px;font-size:18px;font-weight:400;font-style:normal;line-height:120%;color:#fff;width:auto;text-align:center;border-width:15px 25px;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;background:#9fc963;border-color:#9fc963;mso-style-priority:100;text-decoration:none">
+                                                                    <a href="${buttonHref}" class=es-button target=_blank style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;border-style:solid;display:inline-block;border-radius:30px;font-size:18px;font-weight:400;font-style:normal;line-height:120%;color:#fff;width:auto;text-align:center;border-width:15px 25px;font-family:helvetica,"helvetica neue",arial,verdana,sans-serif;background:#9fc963;border-color:#9fc963;mso-style-priority:100;text-decoration:none">
                                                                         ${buttonName}
                                                                     </a>
                                                                 </span>
