@@ -28,12 +28,11 @@
  * }}
  * @returns {string} Returns the email string result.
  * @example
- *
- * let pmType = "TOIL", pmState = "Coming Due", deviceID = "4862035144",
- * vin = "1HSDJSNR6FH715495", days = 5, btnName = "PM Tool";
- *
- * console.log(pmEmailToString({ pmType, pmState, deviceID, vin, btnName, days }));
- *
+ 
+ *  let pmType = "TOIL", pmState = "Coming Due", deviceID = "4862035144",
+ *  vin = "1HSDJSNR6FH715495", days = 5, buttonName = "PM Tool";
+ *  console.log(pmEmailToString({ pmType, pmState, deviceID, vin, buttonName, days }));
+ 
  * console.log(pmEmailToString({ pmType: "TRA", pmState: "Coming Due", deviceID, vin, btnName, days: 0 }));
  *
  * console.log(pmEmailToString({ pmType: "TOIL", pmState: "Coming Due", deviceID, vin, btnName, days: 1 }));
@@ -99,7 +98,7 @@ function pmEmailToString({
     <meta name=x-apple-disable-message-reformatting>
     <meta http-equiv=X-UA-Compatible content="IE=edge">
     <meta content="telephone=no" name=format-detection>
-    <title>${PMType} ${PMState}</title>
+    <title>${pmType} ${pmState}</title>
     <!--[if (mso 16)]>
         <style type="text/css">
         a {text-decoration: none;}
@@ -234,7 +233,7 @@ function pmEmailToString({
     </style>
     </head>
     <body style="width:100%;font-family:arial,'helvetica neue',helvetica,sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0">
-    <span class=esd-hidden-preheader style=display:none!important;font-size:0;line-height:0;color:#fff;visibility:hidden;opacity:0;height:0;width:0;mso-hide:all>${PMType} ${PMState}</span>
+    <span class=esd-hidden-preheader style=display:none!important;font-size:0;line-height:0;color:#fff;visibility:hidden;opacity:0;height:0;width:0;mso-hide:all>${pmType} ${pmState}</span>
     <div class=es-wrapper-color style=background-color:#f6f6f6>
         <!--[if gte mso 9]>
             <v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t">
@@ -262,7 +261,7 @@ function pmEmailToString({
                                                                             <tbody>
                                                                                 <tr style=border-collapse:collapse>
                                                                                     <td class="esd-block-text es-m-txt-c" align=left bgcolor=transparent style=padding:0;Margin:0>
-                                                                                        <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;color:#ccc;font-size:13px">${PMType} ${PMState}</p>
+                                                                                        <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;color:#ccc;font-size:13px">${pmType} ${pmState}</p>
                                                                                     </td>
                                                                                 </tr>
                                                                             </tbody>
@@ -314,7 +313,7 @@ function pmEmailToString({
                                                                             <tbody>
                                                                                 <tr style=border-collapse:collapse>
                                                                                     <td class="esd-block-text es-p35t es-p5b es-p30r es-p30l es-m-txt-c" align=center style=padding:0;Margin:0;padding-bottom:5px;padding-left:30px;padding-right:30px;padding-top:35px>
-                                                                                        <h1 style="Margin:0;line-height:120%;mso-line-height-rule:exactly;font-style:normal;font-weight:400;color:#333;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;font-size:46px">${PMType} ${PMState}</h1>
+                                                                                        <h1 style="Margin:0;line-height:120%;mso-line-height-rule:exactly;font-style:normal;font-weight:400;color:#333;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;font-size:46px">${pmType} ${pmState}</h1>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr style=border-collapse:collapse>
@@ -358,7 +357,7 @@ function pmEmailToString({
                                                                             <tbody>
                                                                                 <tr style=border-collapse:collapse>
                                                                                     <td class="esd-block-text es-p20t es-p15b es-p30r es-p30l es-m-txt-l" bgcolor=#ffffff align=left style=padding:0;Margin:0;padding-bottom:15px;padding-top:20px;padding-left:30px;padding-right:30px>
-                                                                                        <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;color:#333;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;font-size:18px">Your Device ID: <u>${deviceID}</u> with corresponding<br>VIN: <u>${VIN}</u> ${isOrHas} ${PMState}.</p>
+                                                                                        <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;line-height:120%;color:#333;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;font-size:18px">Your Device ID: <u>${deviceID}</u> with corresponding<br>VIN: <u>${vin}</u> ${isOrHas} ${pmState}.</p>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr style=border-collapse:collapse>
@@ -395,7 +394,11 @@ function pmEmailToString({
                                                                         <table width=100% cellspacing=0 cellpadding=0 style=mso-table-lspace:0;mso-table-rspace:0;border-collapse:collapse;border-spacing:0>
                                                                             <tbody>
                                                                                 <tr style=border-collapse:collapse>
-                                                                                    <td class="esd-block-button es-p40t es-p40b es-p10r es-p10l es-m-txt-c" align=center style=padding:0;Margin:0;padding-left:10px;padding-right:10px;padding-top:40px;padding-bottom:40px><span class=es-button-border style="border-style:solid solid solid solid;border-width:0 0 2px 0;display:inline-block;border-radius:30px;width:auto;border-color:#9fc963;background:#9fc963"><a href=https://www.cyntrx.com class=es-button target=_blank style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;border-style:solid;display:inline-block;border-radius:30px;font-size:18px;font-weight:400;font-style:normal;line-height:120%;color:#fff;width:auto;text-align:center;border-width:15px 25px;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;background:#9fc963;border-color:#9fc963;mso-style-priority:100;text-decoration:none">${buttonName}</a></span></td>
+                                                                                    <td class="esd-block-button es-p40t es-p40b es-p10r es-p10l es-m-txt-c" align="center" style="padding:0;Margin:0;padding-left:10px;padding-right:10px;padding-top:40px;padding-bottom:40px">
+                                                                                        <a href=https://www.cyntrx.com class="es-button" target="_blank" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;border-style:solid;display:inline-block;border-radius:30px;font-size:18px;font-weight:400;font-style:normal;line-height:120%;color:#fff;width:auto;text-align:center;border-width:15px 25px;font-family:helvetica,'helvetica neue',arial,verdana,sans-serif;background:#9fc963;border-color:#9fc963;mso-style-priority:100;text-decoration:none">
+                                                                                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="es-button-border" style="border-style:solid solid solid solid;border-width:0 0 2px 0;display:inline-block;border-radius:30px;width:auto;border-color:#9fc963;background:#9fc963">${buttonName}</span>&nbsp;&nbsp;&nbsp;&nbsp;			
+                                                                                        </a>
+                                                                                    </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>
